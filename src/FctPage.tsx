@@ -15,7 +15,7 @@ export default function FctPage({ onBack, onOpenProfile, onViewGroup }: FctPageP
   useEffect(() => {
     const load = async () => {
       const [playersResult, clansResult, teamsResult] = await Promise.all([
-        supabase.from('player_profiles_public').select('id, username, tier, avatar_url').order('username').limit(40),
+        supabase.from('player_profiles_public').select('id, username, tier, avatar_url').order('username').limit(200),
         supabase.from('community_clans').select('id, name, members, tag').not('owner_id', 'is', null).order('created_at', { ascending: false }).limit(30),
         supabase.from('community_teams').select('id, name, members, tag').not('owner_id', 'is', null).order('created_at', { ascending: false }).limit(30),
       ]);
