@@ -1,8 +1,19 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+.player-name, .profile-name {
+  font-size: 20px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 180px !important;
+  text-align: center !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
 
 :root {
   font-family: 'Inter', sans-serif;
