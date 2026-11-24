@@ -136,7 +136,22 @@ export default function TournamentsPage({ tournaments, usdRate, endTournament, w
           {entrants.map((entrant, index) => <li key={entrant.user_id}>
             <span className="entrant-pos">#{index + 1}</span>
             <span className="entrant-name"><b>{entrant.username}</b>{entrant.player_id && <small>Player ID: {entrant.player_id}</small>}</span>
-            <small className="entrant-date">{new Date(entrant.joined_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small>
+            <small className="entrant-date">{new Date(entrant.joined_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small><button
+  className="entrants-remove"
+  style={{ background: '#ef4444', color: 'white', border: 'none', padding: '4px 10px', borderRadius: '6px', cursor: 'pointer', marginLeft: '8px' }}
+  onClick={async () => {
+    if (!confirm(`Remove ${entrant.username}? They will be refunded.`)) return;
+    const { error } = await supabase.rpc('remove_player_from_tournament', {
+      p_tournament_id: entrantsFor.id,
+      p_player_id: entrant.user_id
+    });
+    if (error) { alert(error.message); return; }
+    alert("Player removed + refunded");
+    setEntrants((prev: any[]) => prev.filter((e: any) => e.user_id !== entrant.user_id));
+  }}
+>
+  Remove
+</button>
           </li>)}
         </ul>}
         <button className="entrants-done" onClick={() => setEntrantsFor(null)}>Done</button>
