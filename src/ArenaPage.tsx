@@ -199,7 +199,7 @@ export default function ArenaPage({ tournamentId, tournamentName, onLeave, onOpe
                         <span className="arena-pair-name">{pair.participant_two ?? 'BYE'}</span>
                       </div>
                       {isComplete && <span className="arena-pair-status complete">COMPLETE</span>}
-                      onClick={() => window.open(pair.room_link, '_blank')}
+                      {!isBye && !isComplete && <button className="arena-pair-link" onClick={() => window.open(pair.room_link, '_blank')}><Link2 size={13} /> Join Room</button>}
                       {isBye && !isComplete && <span className="arena-pair-status bye">BYE</span>}
                     </div>
                   </article>;
@@ -214,7 +214,7 @@ export default function ArenaPage({ tournamentId, tournamentName, onLeave, onOpe
                 return <div className="arena-room-tab" key={letter}>
                   <strong>Room {letter}</strong>
                   <small>{link || 'Not set yet'}</small>
-                  onClick={() => window.open(link, '_blank')}
+                  <button type="button" disabled={!link} onClick={() => window.open(link, '_blank')}><Link2 size={13} /> Join Room</button>
                 </div>;
               })}
             </div>
