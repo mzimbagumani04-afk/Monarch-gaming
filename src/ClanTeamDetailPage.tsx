@@ -58,8 +58,10 @@ export default function ClanTeamDetailPage({ groupType, groupId, onBack, onOpenP
 
       const memberTable = groupType === 'clan' ? 'clan_members' : 'strike_squad_members';
       const memberFk = groupType === 'clan' ? 'clan_id' : 'team_id';
-      const memberRes = await supabase.from(memberTable).select('user_id, role, is_online').eq(memberFk, groupId).not('user_id', 'is', null).order('created_at', { ascending: true });
-      if (memberRes.error) { setLoadError(true); setLoading(false); return; }
+      const memberColumn = groupType === 'clan' ? 'clan_id' : 'team_id';
+
+const { data: memberRows, error: memberErr } = await supabase.from(memberTable).select('*')
+  .eq(memberColumn, groupId).order('created_at', { ascending: true });
       const rows = (memberRes.data ?? []) as MemberRow[];
 
       const userIds = Array.from(new Set([group.owner_id, ...rows.map((row) => row.user_id)].filter(Boolean)));
