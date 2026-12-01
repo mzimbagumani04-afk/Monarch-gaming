@@ -62,7 +62,7 @@ export default function ClanTeamDetailPage({ groupType, groupId, onBack, onOpenP
 
 const { data: memberRows, error: memberErr } = await supabase.from(memberTable).select('*')
   .eq(memberColumn, groupId).order('created_at', { ascending: true });
-      const rows = (memberRes.data ?? []) as MemberRow[];
+      const rows = (memberRows ?? []) as MemberRow[];
 
       const userIds = Array.from(new Set([group.owner_id, ...rows.map((row) => row.user_id)].filter(Boolean)));
       const profilesRes = await supabase.from('player_profiles_public').select('id, username').in('id', userIds);
