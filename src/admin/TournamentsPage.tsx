@@ -36,7 +36,7 @@ type TournamentEditValues = {
   background_video_url: string;
 };
 
-type Entrant = { user_id: string; joined_at: string; username: string; player_id: string };
+type Entrant = { user_id: string; joined_at: string; username: string; player_id: string; kind: 'solo' | 'clan' | 'team' };
 
 const approvalLabel = (status: AdminTournament['approval_status']) => status === 'pending' ? 'Awaiting approval' : status === 'rejected' ? 'Rejected' : 'Approved';
 
@@ -67,23 +67,50 @@ export default function TournamentsPage({ tournaments, usdRate, endTournament, w
       return;
     }
     const rows = (entriesResult.data ?? []) as Array<{ user_id: string; joined_at: string }>;
-    if (rows.length === 0) {
+    const groupResult = await supabase
+      .from('group_tournament_entries')
+      .select('group_type, group_id, leader_id, created_at')
+      .eq('tournament_id', tournament.id)
+      .order('created_at', { ascending: false });
+    const groupRows = groupResult.error ? [] : (groupResult.data ?? []) as Array<{ group_type: 'clan' | 'team'; group_id: string; leader_id: string; created_at: string }>;
+    const groupNameById = new Map<string, string>();
+    if (groupRows.length > 0) {
+      const clanIds = groupRows.filter((row) => row.group_type === 'clan').map((row) => row.group_id);
+      const teamIds = groupRows.filter((row) => row.group_type === 'team').map((row) => row.group_id);
+      const [clansRes, teamsRes] = await Promise.all([
+        clanIds.length > 0 ? supabase.from('community_clans').select('id, name').in('id', clanIds) : Promise.resolve({ data: [], error: null }),
+        teamIds.length > 0 ? supabase.from('community_teams').select('id, name').in('id', teamIds) : Promise.resolve({ data: [], error: null }),
+      ]);
+      for (const clan of ((clansRes.data ?? []) as Array<{ id: string; name: string }>)) groupNameById.set(clan.id, clan.name);
+      for (const team of ((teamsRes.data ?? []) as Array<{ id: string; name: string }>)) groupNameById.set(team.id, team.name);
+    }
+    const nameLookups = new Set(rows.map((row) => row.user_id).concat(groupRows.map((row) => row.leader_id)));
+    if (rows.length === 0 && groupRows.length === 0) {
       setEntrantsLoading(false);
       return;
     }
     const profilesResult = await supabase
       .from('player_profiles')
       .select('id, username, player_id')
-      .in('id', rows.map((row) => row.user_id));
+      .in('id', Array.from(nameLookups));
     const nameById = new Map<string, { username: string; player_id: string }>(
       ((profilesResult.data ?? []) as Array<{ id: string; username: string; player_id: string }>).map((p) => [p.id, { username: p.username, player_id: p.player_id }]),
     );
-    setEntrants(rows.map((row) => ({
+    const soloEntrants: Entrant[] = rows.map((row) => ({
       user_id: row.user_id,
       joined_at: row.joined_at,
       username: nameById.get(row.user_id)?.username ?? 'Unknown player',
       player_id: nameById.get(row.user_id)?.player_id ?? '',
-    })));
+      kind: 'solo' as const,
+    }));
+    const groupEntrants: Entrant[] = groupRows.map((row) => ({
+      user_id: row.leader_id,
+      joined_at: row.created_at,
+      username: groupNameById.get(row.group_id) ?? 'Unknown group',
+      player_id: nameById.get(row.leader_id)?.player_id ?? '',
+      kind: row.group_type,
+    }));
+    setEntrants([...soloEntrants, ...groupEntrants]);
     setEntrantsLoading(false);
   };
 
@@ -135,19 +162,21 @@ export default function TournamentsPage({ tournaments, usdRate, endTournament, w
         {!entrantsLoading && !entrantsError && entrants.length > 0 && <ul className="entrants-list">
           {entrants.map((entrant, index) => <li key={entrant.user_id}>
             <span className="entrant-pos">#{index + 1}</span>
-            <span className="entrant-name"><b>{entrant.username}</b>{entrant.player_id && <small>Player ID: {entrant.player_id}</small>}</span>
+            <span className="entrant-name"><b>{entrant.username}</b>{entrant.kind !== 'solo' && <small>{entrant.kind === 'clan' ? 'Clan entry' : 'Team entry'} • Leader: {entrant.player_id || '—'}</small>}{entrant.kind === 'solo' && entrant.player_id && <small>Player ID: {entrant.player_id}</small>}</span>
             <small className="entrant-date">{new Date(entrant.joined_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small><button
   className="entrants-remove"
   style={{ background: '#ef4444', color: 'white', border: 'none', padding: '4px 10px', borderRadius: '6px', cursor: 'pointer', marginLeft: '8px' }}
   onClick={async () => {
-    if (!confirm(`Remove ${entrant.username}? They will be refunded.`)) return;
-    const { error } = await supabase.rpc('remove_player_from_tournament', {
+    if (!confirm(`Remove ${entrant.username} from this tournament? The entry fee will be refunded.`)) return;
+    const { data, error } = await supabase.rpc('remove_player_from_tournament', {
       p_tournament_id: entrantsFor.id,
       p_player_id: entrant.user_id
     });
     if (error) { alert(error.message); return; }
-    alert("Player removed + refunded");
-    setEntrants((prev: any[]) => prev.filter((e: any) => e.user_id !== entrant.user_id));
+    const result = data as { success?: boolean; message?: string } | null;
+    if (result && result.success === false) { alert(result.message ?? 'The player could not be removed.'); return; }
+    alert(result?.message ?? 'Player removed and refunded.');
+    setEntrants((prev) => prev.filter((e) => e.user_id !== entrant.user_id || e.kind !== entrant.kind));
   }}
 >
   Remove

@@ -133,10 +133,11 @@ function AdminDashboard({ role }: { role: AdminRole }) {
   const [region, setRegion] = useState('South Africa');
 
   const loadData = async () => {
-    const [profilesRes, tournamentsRes, entriesRes, logsRes, walletTxRes, clanContribRes, teamContribRes, distributionsRes, withdrawalRes, depositRes, commentReportsRes, adminWalletRes, liveUsdRate] = await Promise.all([
+    const [profilesRes, tournamentsRes, entriesRes, groupEntriesRes, logsRes, walletTxRes, clanContribRes, teamContribRes, distributionsRes, withdrawalRes, depositRes, commentReportsRes, adminWalletRes, liveUsdRate] = await Promise.all([
       supabase.from('app_profiles').select('id, email, role, status, ban_reason, banned_at, created_at, updated_at, player_id, country, currency').order('created_at', { ascending: false }),
       supabase.from('homepage_tournaments').select('id, title, mode, subtitle, starts, players, image_url, featured, is_live, sort_order, entry_fee, prize_first, prize_second, prize_third, tournament_type, team_count, room_link_a, room_link_b, room_link_c, room_link_d, room_link_e, approval_status, created_by, game, background_image_url, background_video_url, entries_closed, is_free, custom_prizes').order('sort_order', { ascending: true }),
       supabase.from('player_tournament_entries').select('tournament_id'),
+      supabase.from('group_tournament_entries').select('tournament_id'),
       supabase.from('admin_logs').select('id, message, detail, created_at').order('created_at', { ascending: false }).limit(50),
       supabase.from('wallet_transactions').select('id, user_id, player_id, game_tag, direction, amount, title, tag, description, occurred_at, created_at, currency, archived_at').is('archived_at', null).order('occurred_at', { ascending: false }),
       supabase.from('clan_wallet_contributions').select('id, clan_id, user_id, amount, reason, created_at, archived_at').is('archived_at', null).order('created_at', { ascending: false }),
@@ -151,7 +152,7 @@ function AdminDashboard({ role }: { role: AdminRole }) {
     setUsdRate(liveUsdRate);
     if (!adminWalletRes.error && adminWalletRes.data) setAdminWallet((adminWalletRes.data as Array<{ currency: 'ZAR' | 'USD'; balance: number }>).map((row) => ({ currency: row.currency, balance: Number(row.balance) })));
 
-    if (profilesRes.error || tournamentsRes.error || entriesRes.error || logsRes.error || walletTxRes.error || clanContribRes.error || teamContribRes.error || distributionsRes.error || withdrawalRes.error || depositRes.error || commentReportsRes.error) {
+    if (profilesRes.error || tournamentsRes.error || entriesRes.error || groupEntriesRes.error || logsRes.error || walletTxRes.error || clanContribRes.error || teamContribRes.error || distributionsRes.error || withdrawalRes.error || depositRes.error || commentReportsRes.error) {
       setError('The owner workspace could not load live data. Please refresh.');
       setLoading(false);
       return;
@@ -160,6 +161,9 @@ function AdminDashboard({ role }: { role: AdminRole }) {
     // Build registration counts from entries
     const regCounts: RegistrationCounts = {};
     for (const entry of (entriesRes.data ?? []) as Array<{ tournament_id: string }>) {
+      regCounts[entry.tournament_id] = (regCounts[entry.tournament_id] ?? 0) + 1;
+    }
+    for (const entry of (groupEntriesRes.data ?? []) as Array<{ tournament_id: string }>) {
       regCounts[entry.tournament_id] = (regCounts[entry.tournament_id] ?? 0) + 1;
     }
 
