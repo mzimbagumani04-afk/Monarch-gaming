@@ -208,8 +208,9 @@ function HomePage({ onOpenWallet, onOpenProfile, onOpenSettings, onOpenClan, onO
       <div className="scene-overlay" />
       <div className="content-layer">
         <div className="home-fixed-header">
+          <div className="home-brand-row" data-cust-id="home:brand-row"><strong>MONARCH GAMING</strong><img src={logoUrl} alt="Monarch Gaming" /></div>
           <header className="top-bar" data-cust-id="home:top-bar">
-            <HomeCommunicationPads onOpenChats={onOpenChats} onOpenNotifications={onOpenNotifications} /><button type="button" className="profile-orb" data-btn-key="home:more-profile" onClick={onOpenProfile} aria-label="Go to profile"><img src={logoUrl} alt="" /></button>
+            <HomeCommunicationPads onOpenChats={onOpenChats} onOpenNotifications={onOpenNotifications} /><div className="home-profile-control"><button type="button" className="profile-orb" data-btn-key="home:more-profile" onClick={onOpenProfile} aria-label="Go to profile"><img src={logoUrl} alt="" /></button><span>Admin</span></div>
           </header>
           <section className="welcome-banner" data-cust-id="home:welcome-banner"><div className="welcome-copy" data-cust-id="home:welcome-copy"><h1 data-cust-id="home:welcome-title">Welcome back,</h1><p data-cust-id="home:welcome-sub">Ready to conquer the arena.</p></div></section>
           <section className="tournament-search-bar" data-btn-key="home:search" data-cust-id="home:search-bar"><Search size={18} /><input type="search" placeholder="Search tournaments or players..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} aria-label="Search tournaments or players" />{searchQuery && <button className="tournament-search-clear" onClick={() => setSearchQuery('')} aria-label="Clear search">×</button>}{searchQuery && displayTournaments.length === 0 && !playerSearchLoading && playerResults.length === 0 && <span className="tournament-search-empty">No tournaments or players found</span>}</section>

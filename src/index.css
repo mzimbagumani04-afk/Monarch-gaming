@@ -1832,3 +1832,73 @@ button.wallet-earning:disabled { opacity: .5; cursor: default; }.wallet-earning 
 .entrant-date { flex-shrink: 0; color: #a1a1aa; font: 500 10px Inter, sans-serif; }
 .entrants-done { padding: 11px; border: 1px solid #d9ad4b; border-radius: 8px; background: #d9ad4b; color: #0a0a0b; font: 700 13px Inter, sans-serif; cursor: pointer; }
 .entrants-done:hover { background: #e6bd62; }
+
+/* Reference-inspired Monarch home treatment */
+.app-stage { background: #050611; }
+.app-stage .game-shell { background: radial-gradient(circle at 50% 16%, rgba(126,58,205,.13), transparent 27%), linear-gradient(180deg, #080a13 0%, #050916 56%, #03050b 100%); }
+.app-stage .scene-overlay { background: linear-gradient(180deg, rgba(4,5,12,.16), rgba(3,5,14,.48) 52%, rgba(2,3,8,.9) 100%); }
+.app-stage .home-fixed-header { padding: 0 12px 12px; border-bottom: 0; background: linear-gradient(180deg, rgba(8,8,14,.99), rgba(7,9,19,.98) 91%, rgba(7,9,19,0)); box-shadow: none; }
+.app-stage .home-brand-row { display: flex; align-items: center; justify-content: space-between; min-height: 66px; padding: 8px 4px 7px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.app-stage .home-brand-row strong { color: #ffe983; font-family: 'Barlow Condensed', Inter, sans-serif; font-size: clamp(21px, 5.7vw, 28px); font-weight: 700; letter-spacing: .4px; text-shadow: 0 0 12px rgba(255,224,112,.52); }
+.app-stage .home-brand-row img { width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(214,129,255,.7)); }
+.app-stage .top-bar { min-height: 92px; padding: 14px 8px 13px; }
+.app-stage .home-communication-actions { gap: 8px; }
+.app-stage .home-communication-button { width: 52px; height: 52px; border: 2px solid #c66cff; border-radius: 16px; background: rgba(20,20,43,.9); color: #dfa2ff; box-shadow: 0 0 13px rgba(194,88,255,.5), inset 0 0 15px rgba(214,131,255,.08); }
+.app-stage .home-communication-button:first-child { border-color: #ffe16a; color: #ffe47f; box-shadow: 0 0 14px rgba(255,214,75,.53), inset 0 0 15px rgba(255,222,110,.08); }
+.app-stage .home-communication-button b { top: -8px; right: -5px; border-color: #0a0b15; background: #e75d52; }
+.app-stage .home-profile-control { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.app-stage .home-profile-control > span { order: -1; color: #e1b4ff; font-size: 12px; font-weight: 700; }
+.app-stage .profile-orb { width: 56px; height: 56px; border: 2px solid #f0c948; border-radius: 17px; background: linear-gradient(145deg, #f8d45d, #a77b24); box-shadow: 0 0 19px rgba(244,197,63,.45); }
+.app-stage .profile-orb::before { inset: 5px; border-radius: 12px; background: #1a1d32; }
+.app-stage .profile-orb img { width: 35px; height: 35px; }
+.app-stage .profile-orb::after { top: 2px; right: 1px; width: 13px; height: 13px; margin: 0; border: 2px solid #0e1220; background: #43df75; }
+.app-stage .welcome-banner { min-height: 139px; padding: 22px 22px; border: 2px solid #d978ff; border-radius: 27px; background: linear-gradient(120deg, rgba(22,29,53,.98), rgba(16,22,43,.96)); box-shadow: 0 0 16px rgba(205,101,255,.35), inset 0 0 25px rgba(161,92,255,.08); }
+.app-stage .welcome-copy h1 { color: #ffe77d; font-family: 'Barlow Condensed', Inter, sans-serif; font-size: clamp(28px, 7vw, 38px); font-weight: 700; letter-spacing: .2px; text-transform: uppercase; }
+.app-stage .welcome-copy h1::before { content: '>> '; }
+.app-stage .welcome-copy h1::after { content: ' <<'; }
+.app-stage .welcome-copy p { margin-top: 14px; color: #e2adff; font-size: clamp(16px, 3.7vw, 22px); font-weight: 700; }
+.app-stage .tournament-search-bar { min-height: 62px; margin: 12px 0 0; padding: 0 20px; border: 2px solid #ffda62; border-radius: 34px; background: rgba(17,24,45,.92); color: #f5cc62; box-shadow: 0 0 14px rgba(255,212,87,.38), inset 0 0 17px rgba(255,215,102,.06); }
+.app-stage .tournament-search-bar > svg { width: 27px; height: 27px; color: #ffd75d; }
+.app-stage .tournament-search-bar input { font-size: 16px; font-weight: 600; }
+.app-stage .tournament-search-bar input::placeholder { color: #d4aef0; opacity: 1; }
+.app-stage .game-filter-row { gap: 8px; padding: 17px 4px 7px; border-bottom: 1px solid rgba(218,218,255,.24); }
+.app-stage .game-filter-button { min-height: 118px; padding: 13px 3px 10px; border: 2px solid #c66cff; border-radius: 21px; background: linear-gradient(180deg, rgba(32,30,59,.94), rgba(14,16,33,.98)); color: #e8b7ff; box-shadow: 0 0 13px rgba(191,82,255,.32), inset 0 0 20px rgba(177,88,255,.09); }
+.app-stage .game-filter-button:first-child { border-color: #ffdc64; background: linear-gradient(180deg, rgba(93,70,15,.9), rgba(37,30,15,.96)); color: #fff3bb; box-shadow: 0 0 15px rgba(255,215,76,.46), inset 0 0 18px rgba(255,212,82,.1); }
+.app-stage .game-filter-button:hover,.app-stage .game-filter-button:focus-visible { transform: translateY(-2px); }
+.app-stage .game-filter-icon { width: 48px; height: 48px; border-radius: 15px; background: rgba(197,112,255,.13); color: #e09aff; }
+.app-stage .game-filter-button:first-child .game-filter-icon { color: #ffe27b; background: rgba(255,219,93,.15); }
+.app-stage .game-artwork { width: 37px; height: 37px; }
+.app-stage .game-filter-label { font-size: 11px; font-weight: 800; }
+.app-stage .tournaments-section { margin-top: 15px; }
+.app-stage .section-heading { margin: 0 0 14px; padding: 0 1px; border: 0; }
+.app-stage .section-heading h1 { color: #ffe780; font-family: 'Barlow Condensed', Inter, sans-serif; font-size: clamp(22px, 5.7vw, 28px); font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
+.app-stage .section-heading h1::before { content: '>> '; }
+.app-stage .section-heading h1::after { content: ' <<'; }
+.app-stage .tournament-list-count { color: #cda0ee; font-size: 10px; font-weight: 800; }
+.app-stage .tournament-grid { gap: 12px; }
+.app-stage .tournament-card { min-height: 174px; border: 2px solid #d67aff; border-radius: 14px; box-shadow: 0 0 13px rgba(202,94,255,.28), 0 6px 18px rgba(0,0,0,.35); }
+.app-stage .tournament-card .card-content { min-height: 174px; padding: 13px 15px; }
+.app-stage .tournament-card .card-content h3 { color: #ffe579; font-size: 19px; }
+.app-stage .tournament-card .tournament-start,.app-stage .tournament-card .registration-close-timer { color: #dbadf6; }
+.app-stage .tournament-card .card-fee,.app-stage .tournament-card .card-registered { color: #fff4d2; }
+.app-stage .tournament-card .card-prize-line strong { color: #ffe27b; }
+.app-stage .tournament-card .tournament-status { border-color: rgba(100,232,116,.65); color: #72ee83; }
+.app-stage .bottom-nav { height: 88px; bottom: 7px; border: 1px solid rgba(198,198,214,.3); border-radius: 28px; background: rgba(8,10,17,.97); box-shadow: 0 -2px 20px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.06); }
+.app-stage .nav-item svg { background: #24243b; color: #d98aff; }
+.app-stage .nav-item.selected svg { background: linear-gradient(145deg, #ffe37a, #b78924); color: #fff3b1; }
+.app-stage .nav-item.selected { color: #ffe77b; }
+.app-stage .nav-item { color: #d29af5; }
+@media (max-width: 520px) {
+  .app-stage .home-brand-row { min-height: 61px; }
+  .app-stage .home-brand-row strong { font-size: 22px; }
+  .app-stage .home-brand-row img { width: 39px; height: 39px; }
+  .app-stage .top-bar { min-height: 84px; padding-block: 11px 12px; }
+  .app-stage .home-communication-button { width: 49px; height: 49px; border-radius: 15px; }
+  .app-stage .profile-orb { width: 52px; height: 52px; border-radius: 16px; }
+  .app-stage .profile-orb img { width: 32px; height: 32px; }
+  .app-stage .welcome-banner { min-height: 139px; padding: 20px 19px; }
+  .app-stage .welcome-copy h1 { font-size: 26px; }
+  .app-stage .welcome-copy p { font-size: 16px; }
+  .app-stage .game-filter-button { min-height: 112px; border-radius: 19px; }
+  .app-stage .tournament-card,.app-stage .tournament-card .card-content { min-height: 174px; }
+}
