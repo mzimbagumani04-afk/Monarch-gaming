@@ -63,15 +63,15 @@ export default function DepositAccountsPanel({ onNotice }: Props) {
   const saveAccount = async () => {
     if (!form) return;
     if (!form.account_holder.trim() || !form.account_number.trim()) { onNotice('Enter the account holder and account number.'); return; }
-    if (form.currency === 'ZAR' && !form.bank_name.trim()) { onNotice('Enter the bank name.'); return; }
+    if (form.currency === 'ZAR' && form.method === 'bank' && !form.bank_name.trim()) { onNotice('Enter the bank name.'); return; }
     setBusy(true);
     const fields = {
       currency: form.currency,
       method: form.method,
-      bank_name: form.currency === 'ZAR' ? form.bank_name.trim() : null,
+      bank_name: form.currency === 'ZAR' && form.method === 'bank' ? form.bank_name.trim() : null,
       account_holder: form.account_holder.trim(),
       account_number: form.account_number.trim(),
-      branch_code: form.currency === 'ZAR' && form.branch_code.trim() ? form.branch_code.trim() : null,
+      branch_code: form.currency === 'ZAR' && form.method === 'bank' && form.branch_code.trim() ? form.branch_code.trim() : null,
       is_active: form.is_active,
       updated_at: new Date().toISOString(),
     };
@@ -110,8 +110,8 @@ export default function DepositAccountsPanel({ onNotice }: Props) {
           </div>
           <dl>
             {account.bank_name && <div><dt>Bank</dt><dd>{account.bank_name}</dd></div>}
-            <div><dt>Holder</dt><dd>{account.account_holder}</dd></div>
-            <div><dt>Account</dt><dd>{account.account_number}</dd></div>
+            <div><dt>{account.method === 'paypal' ? 'PayPal holder' : 'Holder'}</dt><dd>{account.account_holder}</dd></div>
+            <div><dt>{account.method === 'paypal' ? 'PayPal email' : 'Account'}</dt><dd>{account.account_number}</dd></div>
             {account.branch_code && <div><dt>Branch</dt><dd>{account.branch_code}</dd></div>}
           </dl>
           <div className="dep-admin-account-foot">
@@ -137,16 +137,16 @@ export default function DepositAccountsPanel({ onNotice }: Props) {
             {DEPOSIT_METHODS_BY_CURRENCY[form.currency].map((item) => <option key={item} value={item}>{DEPOSIT_METHOD_LABELS[item]}</option>)}
           </select>
         </label>
-        {form.currency === 'ZAR' && <label>Bank name
+        {form.currency === 'ZAR' && form.method === 'bank' && <label>Bank name
           <input value={form.bank_name} onChange={(event) => setField('bank_name', event.target.value)} placeholder="e.g. Capitec" />
         </label>}
-        <label>{form.currency === 'ZAR' ? 'Account holder name' : 'Account name'}
-          <input value={form.account_holder} onChange={(event) => setField('account_holder', event.target.value)} placeholder="Full name on the account" />
+        <label>{form.method === 'paypal' ? 'PayPal account holder' : form.currency === 'ZAR' ? 'Account holder name' : 'Account name'}
+          <input value={form.account_holder} onChange={(event) => setField('account_holder', event.target.value)} placeholder={form.method === 'paypal' ? 'Name shown on the PayPal account' : 'Full name on the account'} />
         </label>
-        <label>{form.currency === 'ZAR' ? 'Account number' : 'Account number or ID'}
-          <input value={form.account_number} onChange={(event) => setField('account_number', event.target.value)} placeholder={form.currency === 'ZAR' ? 'e.g. 1234567890' : 'Account ID or email'} />
+        <label>{form.method === 'paypal' ? 'PayPal email' : form.currency === 'ZAR' ? 'Account number' : 'Account number or ID'}
+          <input value={form.account_number} onChange={(event) => setField('account_number', event.target.value)} placeholder={form.method === 'paypal' ? 'payments@example.com' : form.currency === 'ZAR' ? 'e.g. 1234567890' : 'Account ID or email'} />
         </label>
-        {form.currency === 'ZAR' && <label>Branch code (optional)
+        {form.currency === 'ZAR' && form.method === 'bank' && <label>Branch code (optional)
           <input value={form.branch_code} onChange={(event) => setField('branch_code', event.target.value)} placeholder="e.g. 470010" />
         </label>}
         <label className="dep-admin-toggle">

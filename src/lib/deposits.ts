@@ -1,5 +1,5 @@
 export type DepositCurrency = 'ZAR' | 'USD';
-export type DepositMethod = 'bank' | 'volet' | 'minipay' | 'crypto';
+export type DepositMethod = 'bank' | 'volet' | 'minipay' | 'crypto' | 'paypal';
 export type DepositRequestStatus = 'pending' | 'approved' | 'rejected';
 
 export type DepositAccount = {
@@ -29,9 +29,10 @@ export const DEPOSIT_METHOD_LABELS: Record<DepositMethod, string> = {
   volet: 'Volet.com',
   minipay: 'Mini Pay',
   crypto: 'Crypto',
+  paypal: 'PayPal',
 };
 
 export const DEPOSIT_METHODS_BY_CURRENCY: Record<DepositCurrency, DepositMethod[]> = {
-  ZAR: ['bank', 'crypto'],
-  USD: ['volet', 'minipay', 'crypto'],
+  ZAR: ['bank', 'paypal', 'crypto'],
+  USD: ['paypal', 'volet', 'minipay', 'crypto'],
 };

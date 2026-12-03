@@ -36,7 +36,7 @@ function generatePlayerId(): string {
 
 export default function AuthPage({ onAuthenticated }: AuthPageProps) {
   const logoUrl = useLogo();
-  const [mode, setMode] = useState<AuthMode>('signup');
+  const [mode, setMode] = useState<AuthMode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');

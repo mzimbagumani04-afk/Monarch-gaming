@@ -126,8 +126,8 @@ export default function DepositPanel({ currency, onBalanceChanged, onNotice }: P
         <div className="deposit-account-head"><Landmark size={20} /><strong>{DEPOSIT_METHOD_LABELS[account.method]} account</strong></div>
         <dl className="deposit-account-details">
           {account.bank_name && <div><dt>Bank</dt><dd>{account.bank_name}</dd></div>}
-          <div><dt>Account holder</dt><dd>{account.account_holder}</dd></div>
-          <div><dt>Account number</dt><dd className="deposit-copy-row">{account.account_number}<button type="button" onClick={() => void copyAccountNumber()} aria-label="Copy account number">{copied ? <Check size={14} /> : <Copy size={14} />}</button></dd></div>
+          <div><dt>{account.method === 'paypal' ? 'PayPal account holder' : 'Account holder'}</dt><dd>{account.account_holder}</dd></div>
+          <div><dt>{account.method === 'paypal' ? 'PayPal email' : 'Account number'}</dt><dd className="deposit-copy-row">{account.account_number}<button type="button" onClick={() => void copyAccountNumber()} aria-label={`Copy ${account.method === 'paypal' ? 'PayPal email' : 'account number'}`}>{copied ? <Check size={14} /> : <Copy size={14} />}</button></dd></div>
           {account.branch_code && <div><dt>Branch code</dt><dd>{account.branch_code}</dd></div>}
           {reference && <div><dt>Your reference</dt><dd>{reference}</dd></div>}
         </dl>
