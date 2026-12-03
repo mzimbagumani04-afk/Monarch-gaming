@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { ChevronLeft, Crown, Gift, Home, Medal, Shield, Trophy, Users, WalletCards, X } from 'lucide-react';
+import { ChevronLeft, Crown, Gift, Trophy, Users, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { CurrencyCode, formatDualCurrency, loadLiveUsdRate, loadPlayerCurrency } from '@/admin/currency';
 import StatusBar from '@/components/StatusBar';
@@ -15,7 +15,7 @@ const iconForAccent = (accent: string) => {
   return Trophy;
 };
 
-function RewardsPage({ onNavigateHome, onNavigateProfile, onOpenWallet }: RewardsPageProps) {
+function RewardsPage({ onNavigateHome, onNavigateProfile }: RewardsPageProps) {
   const [rewards, setRewards] = useState<Reward[]>([]);
   const [prizePool, setPrizePool] = useState<PrizePool | null>(null);
   const [loading, setLoading] = useState(true);
@@ -109,7 +109,7 @@ function RewardsPage({ onNavigateHome, onNavigateProfile, onOpenWallet }: Reward
         <small>{seasonProgress > 0 ? 'Keep playing to unlock the next reward' : 'Season progress will appear here once data is available'}</small>
       </section>
     </div>
-    <nav className="rewards-bottom-nav"><button onClick={onNavigateHome}><Home size={25} /><span>Home</span></button><button onClick={() => showNoticeFor('Tournaments are coming soon.')}><Medal size={25} /><span>Tournaments</span></button><button className="active"><Gift size={25} /><span>Rewards</span></button><button onClick={onOpenWallet}><WalletCards size={25} /><span>Wallet</span></button><button onClick={onNavigateProfile}><Shield size={25} /><span>Profile</span></button></nav>
+    <div className="page-back-footer"><button className="page-back-btn" onClick={onNavigateHome}><ChevronLeft size={18} /> Back to Home</button></div>
   </div>
   {notice && <div className="rewards-toast" role="status">{notice}<button onClick={() => setNotice('')} aria-label="Close"><X size={15} /></button></div>}
   </main>;

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
-import { ArrowDownToLine, ArrowRight, ArrowUpFromLine, BarChart3, ChevronLeft, Gamepad2, Gift, History, Home, Medal, Minus, Plus, Shield, Trophy, UserRound, Users, WalletCards, X } from 'lucide-react';
+import { ArrowDownToLine, ArrowRight, ArrowUpFromLine, BarChart3, ChevronLeft, History, Minus, Plus, Shield, Trophy, UserRound, Users, WalletCards, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import StatusBar from '@/components/StatusBar';
 import DepositPanel from '@/components/DepositPanel';
@@ -18,7 +18,7 @@ type WalletPageProps = { onNavigateHome: () => void; onNavigateProfile: () => vo
 
 const symbol = (currency: WalletCurrency) => currency === 'USD' ? '$' : 'R';
 
-function WalletPage({ onNavigateHome, onNavigateProfile, onNavigateRewards }: WalletPageProps) {
+function WalletPage({ onNavigateHome, onNavigateProfile }: WalletPageProps) {
   const [settings, setSettings] = useState<WalletSettings>({ id: 'global', balance: 0, tournament_earnings: 0, referral_earnings: 0 });
   const [personalBalance, setPersonalBalance] = useState(0);
   const [currency, setCurrency] = useState<WalletCurrency>('ZAR');
@@ -106,7 +106,7 @@ function WalletPage({ onNavigateHome, onNavigateProfile, onNavigateRewards }: Wa
     {referralData && <section className="wallet-section wallet-referrals-section"><h2><Users size={24} /> Your Referrals</h2>{referralData.referredUsers.length === 0 ? <div className="wallet-empty-transactions"><Users size={28} /><p>No one has joined through your referral link yet. Share your link to start earning 3.5% commission on referrals' withdrawals.</p></div> : <><div className="wallet-referral-summary"><div className="wallet-referral-summary-stat"><strong>{referralData.referredCount}</strong><small>Referred</small></div><div className="wallet-referral-summary-stat"><strong>{money(referralData.totalEarnings)}</strong><small>Earnings</small></div><div className="wallet-referral-summary-stat"><strong>{referralData.referredUsers.reduce((sum, u) => sum + u.withdrawal_count, 0)}</strong><small>Withdrawals</small></div></div><div className="wallet-referral-list">{referralData.referredUsers.map((u) => <article className="wallet-referral-row" key={u.player_id ?? u.username}><div className="wallet-referral-avatar"><UserRound size={20} /></div><div className="wallet-referral-info"><strong>{u.username}</strong><small>Joined {u.joined_at ? new Date(u.joined_at).toLocaleDateString() : '—'} · {u.withdrawal_count} withdrawal{u.withdrawal_count === 1 ? '' : 's'}</small></div><div className={`wallet-referral-earnings ${u.earnings > 0 ? 'has-earnings' : ''}`}>{u.earnings > 0 ? `+${money(u.earnings)}` : 'No earnings'}</div></article>)}</div></>}</section>}
     {latestWithdrawal && <WithdrawalTracker request={latestWithdrawal} />}
     <div className="wallet-bottom-actions"><button className="wallet-deposit" data-btn-key="wallet:deposit" onClick={() => setDepositOpen(true)}><ArrowUpFromLine size={20} /> Deposit</button><button className="wallet-withdraw" data-btn-key="wallet:withdraw" onClick={() => setWithdrawOpen(true)} disabled={personalBalance <= 0 || Boolean(activeWithdrawal)}><ArrowDownToLine size={20} /> {activeWithdrawal ? 'Withdrawal Pending' : 'Withdraw'}</button></div>
-  </>}</div><nav className="wallet-bottom-nav"><button className="wallet-nav-item" onClick={onNavigateHome}><Home size={24} /><span>Home</span></button><button className="wallet-nav-item"><Gamepad2 size={24} /><span>Tournaments</span></button><button className="wallet-nav-item" onClick={onNavigateRewards}><Gift size={25} /><span>Rewards</span></button><button className="wallet-nav-item active"><WalletCards size={25} /><span>Wallet</span></button><button className="wallet-nav-item" onClick={onNavigateProfile}><UserRound size={24} /><span>Profile</span></button></nav></div>
+  </>}</div><div className="page-back-footer"><button className="page-back-btn" onClick={onNavigateHome}><ChevronLeft size={18} /> Back to Home</button></div></div>
 
     {withdrawOpen && <div className="wallet-modal-backdrop"><div className="wallet-modal wallet-withdraw-modal"><button className="wallet-modal-close" onClick={() => setWithdrawOpen(false)}><X size={18} /></button><div className="wallet-modal-icon"><ArrowDownToLine size={22} /></div><h2>Withdraw {currency}</h2><WithdrawPanel currency={currency} amount={personalBalance} amountLabel={money(personalBalance)} onSubmitted={() => { setWithdrawOpen(false); showNoticeFor('Withdrawal request submitted for admin review.'); void loadWallet(); }} /></div></div>}
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Crown, Radio, Shield, Swords, Trophy, Users } from 'lucide-react';
+import { ArrowLeft, Crown, Radio, Swords, Trophy, Users } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { battlefieldImage } from '@/lib/theme';
 import LiveBracket from '@/components/LiveBracket';
@@ -29,7 +29,7 @@ type LiveTournamentsPageProps = {
 
 const isBracketless = (mode: string) => /battle.?royale|\bbr\b|free.?for.?all|\bffa\b/i.test(mode);
 
-export default function LiveTournamentsPage({ onNavigateHome, onOpenProfile, onOpenRewards, onSelectTournament }: LiveTournamentsPageProps) {
+export default function LiveTournamentsPage({ onNavigateHome, onSelectTournament }: LiveTournamentsPageProps) {
   const [tournaments, setTournaments] = useState<LiveTournament[]>([]);
   const [registrationCounts, setRegistrationCounts] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
@@ -126,13 +126,7 @@ export default function LiveTournamentsPage({ onNavigateHome, onOpenProfile, onO
         )}
       </div>
 
-      <nav className="live-tournaments-nav">
-        <button onClick={onNavigateHome}><Crown size={22} /><span>Home</span></button>
-        <button className="active"><Radio size={22} /><span>Live</span></button>
-        
-        <button onClick={onOpenRewards}><Shield size={22} /><span>Rewards</span></button>
-        <button onClick={onOpenProfile}><Users size={22} /><span>Profile</span></button>
-      </nav>
+      <div className="page-back-footer"><button className="page-back-btn" onClick={onNavigateHome}><ArrowLeft size={18} /> Back to Home</button></div>
     </div>
   </main>;
 }
