@@ -7,7 +7,8 @@
 - Mobile-first homepage; audience is competitive gamers.
 - Multi-currency wallets: players hold USD or ZAR; clans have a base currency.
 - Real-time chat on clan and team detail pages.
-- Deposit system is manual admin verification (not an automated gateway); players submit deposit requests, admins approve before crediting.
+- Deposit system is manual admin verification; players submit deposit requests, admins approve before crediting.
+- Tournament entry flow: leader enters Clan/Team ID + Leader ID, then optionally adds up to 5 teammates by Player ID; entered teammates get free entry + notification and skip the ID-entry step, going straight to the arena.
 
 ## Brand personality & voice
 
@@ -16,27 +17,29 @@
 ## Visual design & UX direction
 
 - Homepage: neon gold/lilac palette, compact header, brand strip, welcome panel, search bar, five game tiles, stacked tournament cards, fixed bottom nav.
-- Homepage is markup-preserving: visual layer tightened without altering loading, search, filter, registration, or navigation logic.
 - Tailwind CSS; Lucide React icons; `@/` path alias; Vite + React, JSX + hooks.
+- Teammate-entry step: 5 numbered tabs (check mark per filled tab), per-tab Player ID fields, counter, submit label switches between "SUBMIT — ENTER ALONE" and "SUBMIT — X PLAYERS"; auto-advance between tabs.
 
 ## Decisions, constraints & rationale
 
-- Site entry: login page is now the default (sign-in mode first, not account creation).
-- PayPal added as valid deposit method for both ZAR and USD; required database checks (which previously excluded PayPal) updated in both deposit tables; admin setup fields updated; UI shows PayPal email details with copy action; admin approval still required before funds credit.
-- Group wallet distribution (clan & team) pays out the full balance instead of holding 10% back.
-- Clan payouts: 100% to contributors by contribution percentage (5% non-contributor split removed); team payouts still retain the 5% split.
-- Team detail pages show a Chat tab (was clan-only), reusing existing message store/access rules.
-- Distribution changes are live/forward-only; earlier payouts unaffected.
+- Login page is site entry default (sign-in first).
+- PayPal is a valid deposit method for ZAR and USD; admin approval required; UI shows PayPal email with copy action.
+- Group wallet distribution pays full balance (no 10% hold).
+- Clan payouts: 100% by contribution percentage; team payouts retain 5% non-contributor split.
+- Team detail pages have Chat tab, reusing clan message store/access rules.
 - No additional UI packages beyond template defaults.
-- **Distribution currency bug (unfixed):** payouts always credit recipient's ZAR column regardless of account currency; USD players' payouts land in hidden ZAR balance. Contributions store payer currency, base currency, and exchange rate per row; fix requires routing by player currency with ZAR→USD conversion.
-- Player `mzimbagumani`: USD account, ZAR balance 683.09 (300 welcome bonus + ~383 misrouted payouts), USD balance 0.00.
-- Pre-existing type errors remain in admin, profile, wallet, tournament, and arena screens; unrelated to recent work (verified unchanged after PayPal/login changes).
+- **Distribution currency bug (unfixed):** payouts always credit recipient's ZAR column regardless of currency; USD players' payouts land in hidden ZAR balance. Contributions store payer currency, base currency, exchange rate per row; fix = route by player currency with ZAR→USD conversion.
+- Player `mzimbagumani`: USD account, ZAR balance 683.09 (300 welcome bonus + ~383 misrouted payouts), USD 0.00.
+- Pre-existing type errors remain in admin, profile, wallet, tournament, arena screens; unrelated to recent work.
+- Tournament mate entry: DB rule requiring exact teammate count relaxed to optional (0–5) via migration on `save_tournament_mates`; entry RPC had no count validation. Teammate tabs implemented as tab-state component with auto-advance.
+- Repaired stylesheet damage (orphaned block at former line 926, crest selector restored) from an earlier edit.
 
 ## Open questions & assumptions
 
-- Team payouts only: if no non-contributing members, the reserved 5% stays in wallet — should it go to contributors instead?
-- Conversion rate for fixing misrouted USD payouts: live USD/ZAR rate at payout time vs. rate from player's most recent contribution — user must decide.
-- Pending go-ahead to migrate existing misrouted balances (moving ~383 ZAR to USD affects real player money).
+- Team payouts: if no non-contributing members, reserved 5% stays in wallet — should it go to contributors?
+- Conversion rate for fixing misrouted USD payouts: live rate at payout time vs. rate from most recent contribution — user to decide.
+- Pending go-ahead to migrate existing misrouted balances (~383 ZAR → USD; real player money).
 - Assumption: other USD-account players in ZAR-based clans may also have misrouted balances.
-- Team chat builds but is not yet browser-tested with two accounts.
-- PayPal deposit flow not yet end-to-end browser-tested (submission + admin approval).
+- Team chat builds but not browser-tested with two accounts.
+- PayPal deposit flow not yet end-to-end browser-tested.
+- New 5-tab teammate flow not yet browser-tested; only applies to tournaments with teammate slots configured.

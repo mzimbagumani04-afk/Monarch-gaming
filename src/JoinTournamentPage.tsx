@@ -138,7 +138,7 @@ export default function JoinTournamentPage({ tournamentId, tournamentName, onJoi
     if (!preview) { setMessage('Enter a valid Clan or Team ID first.'); return; }
     if (!(await validateLeader(preview))) return;
     if (requiredMates > 0) {
-      setMateIds(Array.from({ length: requiredMates }, () => ''));
+      setMateIds((current) => (current.length === requiredMates ? current : Array.from({ length: requiredMates }, () => '')));
       setStep('mates');
       return;
     }
